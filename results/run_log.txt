@@ -1,0 +1,71 @@
+Setup: 8x2 MIMO, choose 2 of 8 (28 subsets), fc=3.5 GHz, slot=0.5 ms, delay=2 slots, window=8
+
+[1/5] Generating channel trajectories ...
+
+[2/5] Fitting LMMSE channel predictor ...
+  taps |w|: [0.074 0.148 0.181 0.341 0.022 0.587 0.42  1.369]
+  train 114,600 samples | val 19,100 | features 23
+
+[3/5] Training DNN selector ...
+  start (= LMMSE taps): val NMSE -4.61 dB  val-cap 9.839
+  epoch 01/40  train MSE 0.2609  val NMSE  -6.53 dB  val-acc  39.7%  val-cap 10.098
+  epoch 02/40  train MSE 0.1949  val NMSE  -7.17 dB  val-acc  43.5%  val-cap 10.181
+  epoch 03/40  train MSE 0.1732  val NMSE  -7.54 dB  val-acc  44.6%  val-cap 10.212
+  epoch 04/40  train MSE 0.1625  val NMSE  -7.69 dB  val-acc  45.3%  val-cap 10.229
+  epoch 05/40  train MSE 0.1597  val NMSE  -7.70 dB  val-acc  45.4%  val-cap 10.235
+  epoch 06/40  train MSE 0.1590  val NMSE  -7.72 dB  val-acc  45.5%  val-cap 10.234
+  epoch 07/40  train MSE 0.1584  val NMSE  -7.74 dB  val-acc  45.6%  val-cap 10.239
+  epoch 08/40  train MSE 0.1582  val NMSE  -7.73 dB  val-acc  45.5%  val-cap 10.232
+  epoch 09/40  train MSE 0.1583  val NMSE  -7.69 dB  val-acc  45.4%  val-cap 10.234
+  epoch 10/40  train MSE 0.1580  val NMSE  -7.75 dB  val-acc  45.5%  val-cap 10.239
+  epoch 11/40  train MSE 0.1578  val NMSE  -7.74 dB  val-acc  45.8%  val-cap 10.240
+  epoch 12/40  train MSE 0.1577  val NMSE  -7.76 dB  val-acc  45.7%  val-cap 10.240
+  epoch 13/40  train MSE 0.1573  val NMSE  -7.76 dB  val-acc  45.7%  val-cap 10.238
+  epoch 14/40  train MSE 0.1572  val NMSE  -7.74 dB  val-acc  45.8%  val-cap 10.240
+  epoch 15/40  train MSE 0.1571  val NMSE  -7.74 dB  val-acc  45.7%  val-cap 10.238
+  epoch 16/40  train MSE 0.1568  val NMSE  -7.76 dB  val-acc  45.7%  val-cap 10.236
+  epoch 17/40  train MSE 0.1567  val NMSE  -7.76 dB  val-acc  45.8%  val-cap 10.240
+  epoch 18/40  train MSE 0.1564  val NMSE  -7.75 dB  val-acc  45.5%  val-cap 10.235
+  epoch 19/40  train MSE 0.1563  val NMSE  -7.77 dB  val-acc  45.7%  val-cap 10.239
+  epoch 20/40  train MSE 0.1561  val NMSE  -7.76 dB  val-acc  45.6%  val-cap 10.236
+  epoch 21/40  train MSE 0.1560  val NMSE  -7.75 dB  val-acc  45.7%  val-cap 10.237
+  epoch 22/40  train MSE 0.1558  val NMSE  -7.76 dB  val-acc  45.7%  val-cap 10.238
+  epoch 23/40  train MSE 0.1555  val NMSE  -7.76 dB  val-acc  45.6%  val-cap 10.237
+  early stopping
+
+[4/5] Evaluating at 40 km/h (Doppler 130 Hz) ...
+
+Results @ 40 km/h, SNR 15 dB, target rate R = 8 bits/s/Hz
+------------------------------------------------------------------------------
+Method            Capacity  % Oracle  Accuracy      BLER   Goodput
+                    b/s/Hz                         (C<R)    b/s/Hz
+------------------------------------------------------------------------------
+Oracle              10.772   100.00%    100.0%    0.0008     7.994
+DNN (ours)          10.466    97.16%     49.6%    0.0171     7.863
+LMMSE-pred          10.040    93.21%     31.3%    0.0705     7.436
+Exhaustive-old       9.855    91.49%     26.5%    0.1020     7.184
+Max-norm-old         9.462    87.84%     18.5%    0.1698     6.642
+Random               8.157    75.72%      3.4%    0.4558     4.353
+------------------------------------------------------------------------------
+
+[5/5] Sweeping speed and SNR ...
+      3 km/h | DNN 99.5%  LMMSE-pred 94.7%  Exhaustive-old 99.0%  Max-norm-old 92.1%  Random 76.0%
+     10 km/h | DNN 99.3%  LMMSE-pred 95.1%  Exhaustive-old 98.6%  Max-norm-old 91.9%  Random 75.7%
+     20 km/h | DNN 98.7%  LMMSE-pred 94.9%  Exhaustive-old 97.1%  Max-norm-old 91.1%  Random 75.5%
+     30 km/h | DNN 97.8%  LMMSE-pred 94.3%  Exhaustive-old 94.7%  Max-norm-old 89.7%  Random 75.6%
+     40 km/h | DNN 97.1%  LMMSE-pred 93.2%  Exhaustive-old 91.5%  Max-norm-old 87.9%  Random 75.8%
+     50 km/h | DNN 96.1%  LMMSE-pred 92.0%  Exhaustive-old 87.9%  Max-norm-old 85.4%  Random 75.6%
+     60 km/h | DNN 94.9%  LMMSE-pred 91.6%  Exhaustive-old 84.7%  Max-norm-old 83.5%  Random 75.7%
+     80 km/h | DNN 91.9%  LMMSE-pred 90.2%  Exhaustive-old 79.0%  Max-norm-old 78.8%  Random 75.5%
+    100 km/h | DNN 88.6%  LMMSE-pred 83.6%  Exhaustive-old 76.7%  Max-norm-old 76.6%  Random 75.6%
+    8 dB | Oracle 0.981  DNN 0.987  LMMSE-pred 0.994  Exhaustive-old 0.991  Max-norm-old 0.993  Random 1.000
+   10 dB | Oracle 0.668  DNN 0.785  LMMSE-pred 0.874  Exhaustive-old 0.846  Max-norm-old 0.887  Random 0.974
+   12 dB | Oracle 0.139  DNN 0.316  LMMSE-pred 0.495  Exhaustive-old 0.480  Max-norm-old 0.572  Random 0.847
+   14 dB | Oracle 0.008  DNN 0.055  LMMSE-pred 0.154  Exhaustive-old 0.182  Max-norm-old 0.274  Random 0.591
+   16 dB | Oracle 0.000  DNN 0.004  LMMSE-pred 0.027  Exhaustive-old 0.056  Max-norm-old 0.099  Random 0.325
+   18 dB | Oracle 0.000  DNN 0.000  LMMSE-pred 0.004  Exhaustive-old 0.017  Max-norm-old 0.029  Random 0.148
+   20 dB | Oracle 0.000  DNN 0.000  LMMSE-pred 0.000  Exhaustive-old 0.004  Max-norm-old 0.007  Random 0.053
+   22 dB | Oracle 0.000  DNN 0.000  LMMSE-pred 0.000  Exhaustive-old 0.001  Max-norm-old 0.001  Random 0.017
+
+Headline: at 40 km/h the DNN retains 97.2% of oracle capacity vs 91.5% for conventional selection on stale CSI, and cuts block errors from 10.20% to 1.71%.
+Figures saved to ./results/   (total 73 s)
