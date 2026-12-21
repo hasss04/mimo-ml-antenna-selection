@@ -165,7 +165,7 @@ Nobody told the network this. It discovered the classic trade-off between denois
 ## Quick start
 
 ```bash
-git clone https://github.com/<your-username>/mimo-ml-antenna-selection.git
+git clone https://github.com/hasss04/mimo-ml-antenna-selection.git
 cd mimo-ml-antenna-selection
 pip install -r requirements.txt
 
